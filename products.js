@@ -332,3 +332,20 @@ window.NEWRY_PRODUCTS.forEach(product => {
     }
   });
 })();
+
+(() => {
+  const groundShaker = {
+  "id": "newry-ground-shaker",
+  "name": "Ground Shaker",
+  "brand": "Cosmic Fireworks",
+  "detail": "254-shot compound barrage",
+  "description": "A 254-shot Ground Shaker compound barrage from Cosmic Fireworks. Watch the video to see the display.",
+  "image": "assets/ground-shaker.webp",
+  "price": 450,
+  "soldOut": false,
+  "video": "https://www.youtube.com/embed/IUWoepqBzjo"
+};
+  const existing = window.NEWRY_PRODUCTS.find(product => product.name === groundShaker.name);
+  if (existing) Object.assign(existing, groundShaker);
+  else window.NEWRY_PRODUCTS.push(groundShaker);
+})();

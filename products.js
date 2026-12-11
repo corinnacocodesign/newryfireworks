@@ -252,3 +252,83 @@ window.NEWRY_PRODUCTS.forEach(product => {
     product.video = productVideos[product.name];
   }
 });
+
+// Current arrivals and weekly offers.
+(() => {
+  const arrivals = [
+  {
+    "id": "newry-flying-pigs",
+    "name": "Flying Pigs",
+    "brand": "Bright Star Fireworks",
+    "detail": "Rocket pack",
+    "description": "Flying Pigs rocket pack from Bright Star Fireworks.",
+    "image": "assets/flying-pigs.webp",
+    "price": 45,
+    "video": "https://www.youtube.com/embed/er2SZRZe6yI"
+  },
+  {
+    "id": "newry-battle-of-midway",
+    "name": "Battle of Midway",
+    "brand": "Bright Star Fireworks",
+    "detail": "53-shot barrage",
+    "description": "A 53-shot barrage from Bright Star Fireworks.",
+    "image": "assets/battle-of-midway.webp",
+    "price": 49.99,
+    "video": "https://www.youtube.com/embed/d3l7wQ7p7QU"
+  },
+  {
+    "id": "newry-rapid-fire",
+    "name": "Rapid Fire",
+    "brand": "Cosmic Fireworks",
+    "detail": "Barrage",
+    "description": "Rapid Fire barrage from Cosmic Fireworks. Watch the video to see the display.",
+    "image": "assets/rapid-fire.webp",
+    "price": 155,
+    "video": "https://www.youtube.com/embed/VxMqIBfOTNw"
+  },
+  {
+    "id": "newry-mega-hawk",
+    "name": "Mega Hawk",
+    "brand": "Diamond Fireworks",
+    "detail": "Five-rocket pack",
+    "description": "A five-rocket Mega Hawk pack from Diamond Fireworks.",
+    "image": "assets/mega-hawk.webp",
+    "price": 55,
+    "video": "https://www.youtube.com/embed/8zwIsvUM7ns"
+  },
+  {
+    "id": "newry-oblivion",
+    "name": "Oblivion",
+    "brand": "Diamond Fireworks",
+    "detail": "Barrage",
+    "description": "Oblivion barrage from Diamond Fireworks. Watch the video to see the display.",
+    "image": "assets/oblivion.webp",
+    "price": 120,
+    "video": "https://www.youtube.com/embed/U7kta_9lLmM"
+  },
+  {
+    "id": "newry-devils-mines",
+    "name": "Devil’s Mines",
+    "brand": "Cosmic Fireworks",
+    "detail": "Two-pack",
+    "description": "A two-pack of Devil’s Mines from Cosmic Fireworks. Deal of the week: £15 / €15 for the pack.",
+    "image": "assets/devils-mines.webp",
+    "price": 15,
+    "regularPrice": 20,
+    "video": "https://www.youtube.com/embed/XGC_aRGgeNQ"
+  }
+];
+  arrivals.forEach(arrival => {
+    const existing = window.NEWRY_PRODUCTS.find(product => product.id === arrival.id);
+    if (existing) Object.assign(existing, arrival);
+    else window.NEWRY_PRODUCTS.push(arrival);
+  });
+  const returningNames = new Set(["Screaming Wild Cats","Mutants Wrath","Pearl Paradise","Four Horsemen of the Apocalypse","Sonic Force","Dragon Fire","Martian Attack","Sky Storm","Mercury","Glitter Fountain","Pulsar"]);
+  window.NEWRY_PRODUCTS.forEach(product => {
+    if (returningNames.has(product.name)) product.soldOut = false;
+    if (product.id === "newry-pandora") {
+      product.price = 90;
+      product.regularPrice = 110;
+    }
+  });
+})();
